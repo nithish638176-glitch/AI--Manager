@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Performance Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <h1>AI Performance Manager</h1>
+            <p>Intelligent insights for better performance.</p>
+        </header>
+
+        <main class="dashboard">
+            <!-- Form Section -->
+            <section class="form-section glass-panel">
+                <h2>Employee Evaluation Form</h2>
+                <form id="evaluation-form">
+                    <div class="input-group">
+                        <label for="name">Employee Name</label>
+                        <input type="text" id="name" name="name" required placeholder="e.g. John Doe">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="tasks">Tasks Completed (out of 10)</label>
+                        <input type="number" id="tasks" name="tasks" min="0" max="10" required placeholder="0 - 10">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="attendance">Attendance Rate (%)</label>
+                        <input type="number" id="attendance" name="attendance" min="0" max="100" required
+                            placeholder="0 - 100">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="feedback">Peer Feedback Score (out of 10)</label>
+                        <input type="number" id="feedback" name="feedback" min="0" max="10" required
+                            placeholder="0 - 10">
+                    </div>
+
+                    <button type="submit" id="submit-btn">
+                        <span>Generate Evaluation</span>
+                        <div class="loader" id="loader"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section glass-panel" id="results-panel">
+                <h2>Performance Dashboard</h2>
+
+                <div class="connection-status-container" id="connection-status">
+                    <span class="status-dot tooltip-host" id="status-dot"></span>
+                    <span id="status-text">Checking connection...</span>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Total Score</h3>
+                        <div class="metric-value" id="final-score">--/100</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Rating</h3>
+                        <div class="metric-value rating-badge" id="final-rating">--</div>
+                    </div>
+                </div>
+
+                <div class="ai-feedback-container">
+                    <h3>AI Insights</h3>
+                    <div id="ai-output" class="ai-output-area">
+                        <span class="placeholder-text">Submit the form to generate AI feedback based on employee
+                            performance.</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
